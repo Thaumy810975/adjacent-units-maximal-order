@@ -1,0 +1,172 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[a4paper,hmargin=24mm,vmargin=22mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\title{Adjacent units of maximal order in odd residue rings}
+\author{Zhang Weizhi\\Capital Medical University}
+\date{2 December 2026}
+\begin{document}
+\maketitle
+\vspace{-2em}
+\begin{abstract}
+Every odd modulus greater than one, other than a power of \(3\)
+or a power of \(7\), has two consecutive units each of order
+equal to its Carmichael function. We construct the pair by lifting
+local orders and applying the Chinese remainder theorem. The
+exceptional zero set of OEIS A397683 has a prior formal proof.
+\end{abstract}
+
+\section{Statement}
+
+For a positive odd integer \(m>1\), let
+\(\operatorname{ord}_m(x)\) be the multiplicative order of
+a unit modulo \(m\). Set
+\[
+ \lambda(m)=\mathop{\mathrm{lcm}}_{p^a\parallel m} (p-1)p^{a-1},
+\]
+where \(p^a\parallel m\) ranges over the maximal prime powers
+dividing \(m\). This is the Carmichael function on odd moduli.
+OEIS A397683 \cite{oeis} counts those \(1\le x<m\) for which
+\(x,x+1\) are units and the two orders are equal.
+The endpoint \(x=m-1\) contributes zero since \(x+1\) is then
+zero modulo \(m\). The entry sets \(f(1)=1\) by convention.
+
+\begin{theorem}
+If \(m=3^a\) or \(m=7^a\) with \(a\ge1\), no two consecutive
+units modulo \(m\) have equal orders. Every other odd \(m>1\)
+has a pair \(x,x+1\) whose orders are both \(\lambda(m)\).
+\end{theorem}
+
+\section{Local orders}
+
+\begin{lemma}\label{lifting}
+Let \(p\) be an odd prime and let \(x_0,x_0+1\) be units
+modulo \(p\), with orders \(d_1,d_2\). For each \(a\ge2\)
+there are at least \((p-2)p^{a-2}\) residues
+\(x\equiv x_0\pmod p\), modulo \(p^a\), at which the two
+orders are \(d_1p^{a-1}\) and \(d_2p^{a-1}\).
+\end{lemma}
+\begin{proof}
+For any unit \(u\) of order \(d\) modulo \(p\), the order
+of its lift modulo \(p^a\) is \(d p^j\) for some \(0\le j<a\).
+Indeed reduction forces the order to be divisible by \(d\).
+The group of units congruent to one modulo \(p\) has
+\(p^{a-1}\) elements, so Lagrange's theorem applied to \(u^d\)
+forces the order to divide \(d p^{a-1}\).
+
+For a lift \(y=y_0+sp\) of a residue of order \(d\), the
+binomial expansion modulo \(p^2\) gives
+\[
+ y^d\equiv y_0^d+s p\,d\,y_0^{d-1}\pmod{p^2}.
+\]
+The coefficient \(d y_0^{d-1}\) is nonzero modulo \(p\),
+because \(d\mid p-1\) and \(y_0\) is a unit.
+Consequently exactly one value of \(s\bmod p\) gives
+\(y^d\equiv1\pmod{p^2}\). Apply this once at \(y_0=x_0\)
+and once at \(y_0=x_0+1\), with the same integer \(s\).
+At least \(p-2\) choices avoid both excluded residues.
+
+If \(y^d\equiv1\pmod p\) but \(y^d\not\equiv1\pmod {p^2}\),
+write \(y^d=1+pv\) with \(p\nmid v\).
+Whenever \(U=1+p^j w\) with \(j\ge1\) and \(p\nmid w\),
+the linear term of \(U^p-1\) is \(p^{j+1}w\).
+All higher terms are divisible by \(p^{j+2}\), since the
+middle binomial coefficients are divisible by \(p\) and
+\(pj\ge j+2\) for odd \(p\). Thus
+\(v_p((y^d)^{p^e}-1)=1+e\).
+The order modulo \(p^a\) cannot divide \(d p^{a-2}\), so it
+is \(d p^{a-1}\). Both maximal lift properties depend only
+on the chosen residue modulo \(p^2\). Each such residue has
+\(p^{a-2}\) further lifts modulo \(p^a\).
+\end{proof}
+
+\section{Combining the factors}
+
+Modulo \(3\), the only consecutive pair of units inside
+\(1,\ldots,p-1\) is \(1,2\), with orders \(1,2\).
+Modulo \(7\), the orders of \(1,\ldots,6\) are \(1,3,6,3,6,2\).
+For example \(2^3=1\bmod7\), \(3^3=-1\bmod7\), and their
+powers give the remaining nonzero residues. No adjacent
+orders in either list are equal. If two orders modulo
+\(p^a\) were equal, their factors prime to \(p\) would be
+equal. By the first paragraph of Lemma~\ref{lifting},
+these factors are precisely the orders modulo \(p\).
+This proves the stated exceptions.
+
+For \(p>7\), Cohen's consecutive primitive root theorem
+gives \(x_0,x_0+1\) both of order \(p-1\) in \(\mathbb F_p\)
+\cite{cohen,consecutive}. The same assertion holds at \(p=5\)
+using \(2,3\), whose squares are \(-1\bmod5\).
+At \(p^a\) with such a prime, choose two orders both
+\((p-1)p^{a-1}\) by Lemma~\ref{lifting}, or use the
+base pair for \(a=1\).
+At a factor \(3^a\) use the pair lifting \(1,2\), giving
+orders \(3^{a-1},2\cdot3^{a-1}\).
+At a factor \(7^a\) use the pair lifting \(2,3\), giving
+orders \(3\cdot7^{a-1},6\cdot7^{a-1}\). The opposite
+order pattern at \(7^a\) is available by lifting \(3,4\).
+
+The Chinese remainder theorem merges the local first
+residues into one \(x\) modulo \(m\). Its successor gives
+the local second residues. The order of a unit in this
+product of groups is the least common multiple of its
+local orders, because a power is the identity exactly
+when it is the identity in every factor.
+If \(m\) has a prime factor other than \(3,7\), both orders
+at that component are even and maximal. The only deficits
+elsewhere can be factors of \(2\) in the local \(3\)- and
+\(7\)-components, whose maximal orders are divisible by
+exactly one factor of \(2\). An even maximal component
+therefore makes both global least common multiples
+\(\lambda(m)\).
+
+The remaining nonexceptional case is \(m=3^a7^b\) with
+\(a,b\ge1\). Choose the \(3\)-component with its second
+order even and use the reversed pair at \(7\), with
+its first order even. Each global least common multiple
+then contains the full odd components and the factor \(2\),
+so both equal \(\lambda(m)\) again.
+All local orders divide \((p-1)p^{a-1}\) by the size
+of the unit group. The constructed order is thus maximal.
+For example \(x=10\) and \(x+1=11\) both have order \(6\)
+modulo \(21\).
+
+The same construction gives a lower bound on the
+number of maximal-order pairs. Put \(g_p\) equal to the
+number of consecutive primitive pairs modulo \(p\) for
+\(p\ne3,7\), and use \(g_3=g_7=1\) for the specified local
+orientations. For \(a=1\) put \(L(p,a)=1\); for \(a\ge2\)
+put \(L(p,a)=(p-2)p^{a-2}\). For each nonexceptional odd \(m>1\),
+the number of pairs of common order \(\lambda(m)\) is at
+least \(\prod_{p^a\parallel m}g_p L(p,a)\).
+Distinct local tuples yield distinct residues modulo \(m\).
+
+\section*{Verification and attribution}
+An earlier Lean submission already treats the zero classification
+for A397683 \cite{prior}. The argument here requires each unit in
+the pair to have the full Carmichael order. The verifier independently
+enumerates all orders up to modulus 255 and constructs maximal-order
+pairs for the nonexceptional odd moduli through 10001.
+
+Zhang Weizhi (Capital Medical University) directed the research.
+OpenAI Codex developed the proof, wrote and ran the verification
+program, and drafted the note. Independent human review has not been
+recorded.
+\begin{thebibliography}{9}
+\bibitem{oeis} OEIS Foundation Inc., A397683,
+\href{https://oeis.org/A397683}{sequence entry}.
+\bibitem{cohen} S. D. Cohen, Pairs of primitive roots,
+\emph{Mathematika} 32 (1985), 276--285.
+\href{https://doi.org/10.1112/S0025579300011050}{DOI}.
+\bibitem{consecutive} S. D. Cohen, T. Oliveira e Silva and T. Trudgian,
+On consecutive primitive elements in a finite field (2015),
+\href{https://arxiv.org/abs/1410.6210}{arXiv:1410.6210}.
+\bibitem{prior} Open Math Agents, A397683 Lean submission (2026).
+\href{https://github.com/lefttosolve2/open-math-agents/pull/38095}{Public proof}.
+\end{thebibliography}
+\end{document}
